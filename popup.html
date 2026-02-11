@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusConnect AI</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header med branding -->
+        <div class="header">
+            <div class="header-content">
+                <h1 class="title">CampusConnect AI</h1>
+                <p class="subtitle">AI for smartere studier ved INN</p>
+            </div>
+        </div>
+
+        <!-- Chat område -->
+        <div class="chat-container" id="chatContainer">
+            <div class="welcome-message">
+                <div class="welcome-icon">🦉</div>
+                <h2>Hei! Jeg er din CampusConnect-assistent</h2>
+                <p>Spør meg om:</p>
+                <ul>
+                    <li>📱 PC-krav for AI-studiet</li>
+                    <li>🆔 Hvordan få studentkort/ID-kort</li>
+                    <li>🎓 Studieinfo og campusliv</li>
+                    <li>📚 Opptak og programbeskrivelser</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Input område -->
+        <div class="input-container">
+            <textarea 
+                id="userInput" 
+                class="input-field" 
+                placeholder="Skriv spørsmålet ditt her... (f.eks. 'Hvilken PC trenger jeg for AI-studiet?')"
+                rows="2"
+            ></textarea>
+            <button id="sendButton" class="send-button">
+                <span class="button-text">Send</span>
+                <span class="button-icon">📤</span>
+            </button>
+        </div>
+
+        <!-- Status indikator -->
+        <div id="statusIndicator" class="status-indicator hidden">
+            <div class="loading-spinner"></div>
+            <span>Tenker...</span>
+        </div>
+
+        <!-- Logo i nedre høyre hjørne (FIKSET!) -->
+        <div class="logo-corner">
+            <img src="icons/owl-logo.png" alt="CampusConnect Owl" class="corner-logo">
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
