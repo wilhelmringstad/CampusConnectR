@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CampusConnect</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- Error banner -->
+    <div id="errorBanner" class="banner banner--error hidden">
+      <span id="errorText"></span>
+      <button id="dismissError" class="banner__close" title="Lukk">&times;</button>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header__brand">
+        <img class="header__logo" src="assets/icon48.png" alt="" />
+        <div>
+          <h1 class="header__title">CampusConnect</h1>
+          <p class="header__sub">AI for Smarter Studies</p>
+        </div>
+      </div>
+      <div class="header__actions">
+        <span id="statusDot" class="status-dot" title="Status"></span>
+        <button id="toggleSettings" class="btn-icon" title="Innstillinger">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Chat area -->
+    <main class="chat" id="chat">
+
+      <!-- Welcome -->
+      <div class="welcome" id="welcome">
+        <div class="welcome__icon">
+          <img src="assets/icon128.png" alt="" />
+        </div>
+        <h2 class="welcome__title">Hei! Jeg er CampusConnect</h2>
+        <p class="welcome__desc">
+          Alt du lurer på om INN University — samlet på ett sted. Spør om Canvas, eksamen, campus, tjenester og mer.
+        </p>
+        <div class="welcome__features">
+          <div class="feature">
+            <span class="feature__icon">&#9889;</span>
+            <span>Raske svar fra verifiserte kilder</span>
+          </div>
+          <div class="feature">
+            <span class="feature__icon">&#128737;</span>
+            <span>Trygg databehandling — ingenting lagres</span>
+          </div>
+          <div class="feature">
+            <span class="feature__icon">&#127891;</span>
+            <span>Skreddersydd for studenter ved Innlandet</span>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Quick actions -->
+    <section class="quickbar">
+      <button class="chip" data-q="Hvordan logger jeg inn på Canvas?">&#128218; Canvas</button>
+      <button class="chip" data-q="Hvordan fungerer eksamen og WISEflow?">&#128221; Eksamen</button>
+      <button class="chip" data-q="Hvordan får jeg studentkort?">&#127380; Studentkort</button>
+      <button class="chip" data-q="Når åpner kantina på Campus Hamar?">&#127860; Kantine</button>
+      <button class="chip" data-q="Når er biblioteket åpent?">&#128218; Bibliotek</button>
+    </section>
+
+    <!-- Composer -->
+    <footer class="composer-wrap">
+      <div class="composer">
+        <textarea id="input" class="composer__input" rows="1" placeholder="Still et spørsmål…"></textarea>
+        <button id="send" class="composer__send" title="Send">
+          <svg id="sendIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+          <span id="sendSpinner" class="spinner hidden"></span>
+        </button>
+      </div>
+      <p class="composer__hint">Enter = send &middot; Shift+Enter = ny linje</p>
+
+      <!-- Settings panel -->
+      <div id="settings" class="settings hidden">
+        <div class="setting">
+          <label class="setting__label">Server URL</label>
+          <input id="serverUrl" class="setting__input" />
+        </div>
+        <div class="setting">
+          <label class="setting__label">Temperature: <span id="tempVal">0.0</span></label>
+          <input id="temp" type="range" min="0.0" max="1.5" step="0.1" value="0.0" class="setting__range" />
+        </div>
+        <div class="setting setting--row">
+          <div style="flex:1">
+            <label class="setting__label">Max tokens</label>
+            <input id="maxTok" class="setting__input" type="number" min="32" max="600" step="8" />
+          </div>
+          <button id="save" class="btn-save">Lagre</button>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
